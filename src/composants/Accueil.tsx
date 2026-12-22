@@ -13,6 +13,7 @@ export function Intro({ langue }: { langue: Langue }) {
       <p>{t.accroche}</p>
       <div className="actions">
         <a className="bouton" href="#projets">{t.voirProjets}</a>
+        {config.github && <a className="bouton bouton-contour" href={config.github}>GitHub</a>}
         {cv && <a className="bouton bouton-contour" href={cv} download>{t.cv}</a>}
         {config.linkedin && <a className="bouton bouton-contour" href={config.linkedin}>LinkedIn</a>}
       </div>
