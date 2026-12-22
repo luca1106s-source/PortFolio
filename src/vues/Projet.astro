@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import PongLabo from '../composants/PongLabo';
 import ReleveCensure from '../composants/ReleveCensure';
 import SimulateurSerre from '../composants/SimulateurSerre';
 import TrieuseBudget from '../composants/TrieuseBudget';
@@ -26,6 +27,7 @@ const projet = projets.find((p) => p.slug === slug)!;
     {slug === 'serre-intelligente' && <VoyageMesure client:visible langue={langue} />}
     {slug === 'budgetsheets' && <TrieuseBudget client:visible langue={langue} />}
     {slug === 'budgetsheets' && <ReleveCensure client:visible langue={langue} />}
+    {slug === 'labo' && <PongLabo client:visible langue={langue} />}
     <Difficultes projet={projet} langue={langue} />
   </article>
   <AutresProjets actuel={slug} langue={langue} />

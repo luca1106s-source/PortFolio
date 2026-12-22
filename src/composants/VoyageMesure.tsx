@@ -4,8 +4,8 @@ import { NB_ETAPES, dessinerVoyage } from '../lib/voyage';
 import type { Langue } from '../projets/types';
 
 const SEUIL = 40;
-const TRAJET_S = 2.6;
-const ARRET_S = 7;
+const TRAJET_S = 1.3;
+const ARRET_S = 3.5;
 
 interface Etape {
   lieu: string;
@@ -88,7 +88,7 @@ export default function VoyageMesure({ langue }: { langue: Langue }) {
     v.de = calme ? vers : v.s;
     v.vers = vers;
     v.trajet = calme ? 1 : 0;
-    v.duree = Math.min(4.5, TRAJET_S * Math.max(0.6, Math.abs(vers - v.s)));
+    v.duree = Math.min(2.25, TRAJET_S * Math.max(0.6, Math.abs(vers - v.s)));
     v.arret = 0;
     if (calme) v.s = vers;
     setEtape(vers);

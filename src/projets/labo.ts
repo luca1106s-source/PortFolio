@@ -21,7 +21,6 @@ const projet: Projet = {
       'The idea is to gather other small projects there, all reachable from a selection screen.',
     ],
   },
-  aCompleter: ['Une capture ou une courte vidéo du Pong.'],
 };
 
 export default projet;
