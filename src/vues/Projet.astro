@@ -1,6 +1,8 @@
 ---
 import Base from './Base.astro';
+import ReleveCensure from '../composants/ReleveCensure';
 import SimulateurSerre from '../composants/SimulateurSerre';
+import TrieuseBudget from '../composants/TrieuseBudget';
 import VoyageMesure from '../composants/VoyageMesure';
 import { AutresProjets, CorpsProjet, Difficultes } from '../composants/PageProjet';
 import { chemins } from '../i18n';
@@ -22,6 +24,8 @@ const projet = projets.find((p) => p.slug === slug)!;
     <CorpsProjet projet={projet} langue={langue} dev={import.meta.env.DEV} />
     {slug === 'serre-intelligente' && <SimulateurSerre client:visible langue={langue} />}
     {slug === 'serre-intelligente' && <VoyageMesure client:visible langue={langue} />}
+    {slug === 'budgetsheets' && <TrieuseBudget client:visible langue={langue} />}
+    {slug === 'budgetsheets' && <ReleveCensure client:visible langue={langue} />}
     <Difficultes projet={projet} langue={langue} />
   </article>
   <AutresProjets actuel={slug} langue={langue} />

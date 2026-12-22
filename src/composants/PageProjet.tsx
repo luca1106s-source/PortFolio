@@ -28,6 +28,12 @@ export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: L
           <div>
             <h1>{projet.nom[langue]}</h1>
             <p>{x.resume}</p>
+            {!projet.lien && x.noteLien && (
+              <p className="verrou">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg>
+                {x.noteLien}
+              </p>
+            )}
             {projet.lien && (
               <div className="actions">
                 <a className="bouton" href={projet.lien}>{x.lien}</a>
