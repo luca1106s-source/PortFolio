@@ -30,9 +30,11 @@ const orbites = [
 function dessiner(c: CanvasRenderingContext2D, L: number, H: number, temps: number) {
   const etroit = L < 1024; // même limite que dans global.css
   const e = Math.min(1, L / 1440);
-  const R = etroit ? Math.min(L * 0.31, H * 0.36) : 330 * Math.max(e, 0.72);
-  const X = etroit ? L / 2 : L / 2 + 320 * e;
-  const Y = etroit ? H / 2 : 110 + 360 * e;
+  // Sur téléphone et tablette, le globe se loge dans le vide à droite du nom.
+  const nom = 20 + 2.55 * Math.max(64, L * 0.09); // bord droit du nom, voir global.css
+  const R = etroit ? Math.min((L - nom) * 0.39, 130) : 330 * Math.max(e, 0.72);
+  const X = etroit ? L - R * (L < 600 ? 0.94 : 1.5) : L / 2 + 320 * e;
+  const Y = etroit ? 88 + Math.max(102, R + 12) : 110 + 360 * e;
 
   c.clearRect(0, 0, L, H);
   const halo = c.createRadialGradient(X - R * 0.24, Y - R * 0.36, R * 0.1, X, Y, R * 1.78);
@@ -44,7 +46,7 @@ function dessiner(c: CanvasRenderingContext2D, L: number, H: number, temps: numb
 
   const cosT = Math.cos(INCLINAISON);
   const sinT = Math.sin(INCLINAISON);
-  const grain = Math.max(0.6, R / 330);
+  const grain = Math.max(0.5, R / 330);
   for (const p of points) {
     const a = p.a + temps * VITESSE;
     const x = p.r * Math.cos(a);

@@ -311,10 +311,9 @@ a:hover { text-decoration-thickness: 2px; }
   .deux-colonnes, .pied .cadre, .projet-tete .cadre { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 63.99rem) {
-  .hero { display: flex; flex-direction: column-reverse; }
-  .globe { position: static; height: min(100vw, 34rem); }
-  .intro { padding-block: 2.5rem 0; }
-  .intro p { max-width: 35rem; }
+  .globe { height: 30rem; }
+  .intro { padding-block: 2.5rem 3.5rem; }
+  .intro p { max-width: 24rem; }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
