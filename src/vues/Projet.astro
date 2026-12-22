@@ -1,7 +1,8 @@
 ---
 import Base from './Base.astro';
-import DemoAntiRebond from '../composants/DemoAntiRebond';
-import { AutresProjets, CorpsProjet } from '../composants/PageProjet';
+import SimulateurSerre from '../composants/SimulateurSerre';
+import VoyageMesure from '../composants/VoyageMesure';
+import { AutresProjets, CorpsProjet, Difficultes } from '../composants/PageProjet';
 import { chemins } from '../i18n';
 import { projets } from '../projets';
 import type { Langue } from '../projets/types';
@@ -17,7 +18,11 @@ const projet = projets.find((p) => p.slug === slug)!;
   titre={projet.nom[langue]}
   description={projet[langue].resume}
 >
-  <CorpsProjet projet={projet} langue={langue} dev={import.meta.env.DEV} />
-  {slug === 'serre-intelligente' && <DemoAntiRebond client:visible langue={langue} />}
+  <article>
+    <CorpsProjet projet={projet} langue={langue} dev={import.meta.env.DEV} />
+    {slug === 'serre-intelligente' && <SimulateurSerre client:visible langue={langue} />}
+    {slug === 'serre-intelligente' && <VoyageMesure client:visible langue={langue} />}
+    <Difficultes projet={projet} langue={langue} />
+  </article>
   <AutresProjets actuel={slug} langue={langue} />
 </Base>

@@ -21,9 +21,8 @@ function Schema({ schema, langue }: { schema: NonNullable<Textes['schema']>; lan
 export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: Langue; dev: boolean }) {
   const t = ui[langue];
   const x = projet[langue];
-  const d = x.difficulte;
   return (
-    <article>
+    <>
       <header className="projet-tete">
         <div className="cadre">
           <div>
@@ -62,10 +61,30 @@ export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: L
         </section>
       )}
 
+      {projet.photos && (
+        <div className="photos">
+          {projet.photos.map((p) => (
+            <figure key={p.src}>
+              <img src={p.src} width={p.largeur} height={p.hauteur} alt="" loading="lazy" />
+              <figcaption>{p.legende[langue]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
       {x.schema && <Schema schema={x.schema} langue={langue} />}
 
-      {d && (
-        <section className="texte">
+      </div>
+    </>
+  );
+}
+
+export function Difficultes({ projet, langue }: { projet: Projet; langue: Langue }) {
+  const t = ui[langue];
+  return (
+    <div className="cadre">
+      {projet[langue].difficultes?.map((d) => (
+        <section className="texte" key={d.titre}>
           <h2>{d.titre}</h2>
           <h3>{t.probleme}</h3>
           <p>{d.probleme}</p>
@@ -79,9 +98,8 @@ export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: L
             </>
           )}
         </section>
-      )}
-      </div>
-    </article>
+      ))}
+    </div>
   );
 }
 

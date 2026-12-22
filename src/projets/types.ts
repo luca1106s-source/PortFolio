@@ -11,6 +11,14 @@ export interface Difficulte {
   resultat?: string;
 }
 
+export interface Photo {
+  /** Fichier déposé dans public/photos/. */
+  src: string;
+  largeur: number;
+  hauteur: number;
+  legende: Record<Langue, string>;
+}
+
 export interface Textes {
   /** Une phrase, affichée sur la carte du projet. */
   resume: string;
@@ -20,7 +28,7 @@ export interface Textes {
   role?: string[];
   /** Ce que les autres ont fait. */
   equipe?: string;
-  difficulte?: Difficulte;
+  difficultes?: Difficulte[];
   schema?: { titre: string; entrees: string[]; coeur: string[]; sorties: string[] };
   /** Texte du bouton vers le projet en ligne ou le code. */
   lien?: string;
@@ -37,6 +45,8 @@ export interface Projet {
   illustration: Illustration;
   /** Photo déposée dans public/photos/, par exemple '/photos/serre.jpg'. Elle remplace le dessin. */
   photo?: string;
+  /** Photos et captures montrées dans la page du projet. */
+  photos?: Photo[];
   lien?: string;
   fr: Textes;
   en: Textes;

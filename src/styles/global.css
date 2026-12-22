@@ -91,6 +91,10 @@ a:hover { text-decoration-thickness: 2px; }
 .texte li { padding-left: 0.4rem; margin-top: 0.4rem; }
 .texte li::marker { font-weight: 600; color: var(--peche); }
 
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin-top: 3.25rem; }
+.photos img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.photos figcaption { margin-top: 0.6rem; color: var(--doux); font-size: 1rem; line-height: 1.45; }
+
 .schema { margin-top: 3.25rem; }
 .schema figcaption { font-weight: 600; font-size: 1.1875rem; margin-bottom: 1rem; }
 .schema-plan { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); align-items: center; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--carte); border-radius: 18px; }
@@ -103,26 +107,63 @@ a:hover { text-decoration-thickness: 2px; }
 .schema-coeur::before { left: clamp(-2.4rem, -3vw, -1.2rem); }
 .schema-coeur::after { right: clamp(-2.2rem, -2.8vw, -1rem); }
 
-/* Démonstration de l'anti-rebond */
-.demo { margin-top: 3.25rem; }
-.demo > p { max-width: 42rem; margin-top: 0.8rem; }
-.demo-oscillo { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--carte); border-radius: 18px; }
-.demo-oscillo svg { display: block; width: 100%; height: 4.5rem; margin-block: 0.25rem 1rem; }
-.demo-oscillo path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.trace-brute { stroke: var(--peche); }
-.trace-filtree { stroke: #b9a4ff; }
-.repere { stroke: #4d3d61; vector-effect: non-scaling-stroke; }
-.demo-axe { position: relative; height: 1.5rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-.demo-axe span { position: absolute; transform: translateX(-50%); }
-.demo-axe span:first-child { transform: none; }
-.demo-legende { font-size: 0.9375rem; color: var(--doux); }
-.demo-reglage { display: grid; gap: 0.5rem; max-width: 42rem; margin-top: 1.5rem; }
-.demo-reglage label { font-weight: 600; }
-.demo-reglage output { font-variant-numeric: tabular-nums; color: var(--peche); margin-left: 0.4rem; }
-.demo-reglage input { width: 100%; height: 2rem; accent-color: var(--peche); }
-.demo-bilan { color: #ffab84; }
-.demo-bilan.juste { color: #9fe3bd; }
-.demo .demo-source { font-size: 1rem; color: var(--doux); }
+/* La serre simulée */
+.simu, .voyage { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.simu > p, .voyage-tete p { max-width: 42rem; margin-top: 0.8rem; }
+.simu .demo-source { font-size: 1rem; color: var(--doux); margin-top: 1rem; }
+.simu-plan { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 1.75rem; }
+.simu-boitier { display: grid; align-content: space-between; gap: 1.5rem; }
+.simu-boitier, .simu-scene { padding: clamp(1.1rem, 2.6vw, 2rem); border-radius: 18px; background: var(--carte); }
+.lcd { padding: clamp(0.6rem, 1.6vw, 1.1rem); border-radius: 8px; background: #0d0a12; }
+.lcd canvas { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 46px rgba(35, 64, 216, 0.42); }
+.simu-boutons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.poussoir { display: grid; justify-items: center; gap: 0.55rem; padding: 0.4rem 0; border: 0; background: none; color: var(--clair); font: inherit; font-size: 1rem; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.poussoir span { width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--teinte); border: 5px solid #120d19; box-shadow: 0 5px 0 #120d19, inset 0 -6px 10px rgba(0, 0, 0, 0.28); transition: transform 0.08s, box-shadow 0.08s; }
+.poussoir.enfonce span { transform: translateY(4px); box-shadow: 0 1px 0 #120d19, inset 0 -3px 8px rgba(0, 0, 0, 0.4); }
+.poussoir-mode { --teinte: #3d7be8; }
+.poussoir-led { --teinte: #35a45f; }
+.poussoir-ventilateur { --teinte: #f1edf5; }
+.poussoir-pompe { --teinte: #e2493b; }
+.simu-aide { min-height: 6.2em; line-height: 1.5; color: var(--doux); }
+.simu-aide strong { display: block; color: var(--clair); font-weight: 600; }
+.simu-scene { display: grid; align-content: space-between; gap: 1.25rem; }
+.maquette { width: 100%; height: auto; color: var(--peche); }
+.pales.tourne { animation: tourner 0.7s linear infinite; }
+.goutte { animation: tomber 0.66s linear infinite; }
+@keyframes tourner { to { transform: rotate(360deg); } }
+@keyframes tomber { from { transform: translateY(0); opacity: 1; } to { transform: translateY(28px); opacity: 0.2; } }
+.simu-scene li { display: flex; justify-content: space-between; padding-block: 0.5rem; border-top: 1px solid var(--filet); color: var(--doux); }
+.simu-scene li span { font-variant-numeric: tabular-nums; }
+.simu-scene li.actif { color: var(--clair); }
+.simu-scene li.actif span { color: var(--peche); font-weight: 600; }
+
+/* Le voyage d'une mesure */
+.voyage-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 2rem; }
+.voyage-choix { display: flex; padding: 4px; border-radius: 12px; background: var(--carte); }
+.voyage-choix button { min-height: 2.75rem; padding: 0.3rem 1.1rem; border: 0; border-radius: 9px; background: none; color: var(--doux); font: inherit; cursor: pointer; }
+.voyage-choix button[aria-pressed='true'] { background: var(--creux); color: var(--clair); font-weight: 600; }
+.voyage-ecran { position: relative; margin-top: 1.5rem; border-radius: 18px; overflow: hidden; background: #150f1f; }
+.voyage-ecran canvas { display: block; width: 100%; height: clamp(22rem, 46vw, 38rem); }
+.voyage-moi { position: absolute; left: 0; right: 0; bottom: 1.1rem; margin: 0; text-align: center; font-size: clamp(1.75rem, 4.4vw, 3.25rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; text-shadow: 0 0 26px #150f1f, 0 0 10px #150f1f; pointer-events: none; }
+.voyage-partir { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 1.25rem; padding: 1rem 2rem; }
+.voyage .bouton { border: 0; font-family: inherit; cursor: pointer; }
+.voyage-commandes .bouton { font-size: 1.0625rem; }
+.voyage-suivi { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 1.25rem; padding: 0; list-style: none; }
+.voyage-suivi button { position: relative; display: grid; justify-items: center; align-content: start; gap: 0.5rem; width: 100%; height: 100%; padding: 0.35rem 0.2rem; border: 0; background: none; color: var(--doux); font: inherit; font-size: 0.9375rem; line-height: 1.25; cursor: pointer; }
+.voyage-suivi button span { position: relative; z-index: 1; width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid #7b6893; background: var(--nuit); }
+.voyage-suivi li + li button::before { content: ''; position: absolute; top: calc(0.35rem + 0.45rem - 1px); right: 50%; width: 100%; height: 2px; background: #4d3d61; }
+.voyage-suivi button.passee span { background: #7b6893; }
+.voyage-suivi button[aria-current] { color: var(--clair); font-weight: 600; }
+.voyage-suivi button[aria-current] span { border-color: var(--peche); background: var(--peche); box-shadow: 0 0 14px var(--peche); }
+.voyage-suivi button:hover { color: var(--clair); }
+.voyage-recit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem 2.5rem; align-items: start; margin-top: 1.25rem; padding: clamp(1.1rem, 2.6vw, 1.75rem) clamp(1.1rem, 2.6vw, 2rem); border-radius: 18px; background: var(--carte); }
+.voyage-recit > div:first-child { min-height: 10.5rem; }
+.voyage-recit p { max-width: 44rem; margin-top: 0.4rem; font-size: 1.125rem; line-height: 1.5; }
+.voyage-recit code { display: inline-block; max-width: 100%; margin-top: 0.8rem; padding: 0.4rem 0.75rem; border-radius: 8px; background: #150f1f; color: var(--peche); font: 0.9375rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.voyage-commandes { display: flex; align-items: center; gap: 0.6rem; }
+.rond { display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--creux); color: var(--clair); cursor: pointer; }
+.rond:disabled { opacity: 0.35; cursor: default; }
+.rond svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 .autres ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.9rem; font-size: 1.125rem; }
 
@@ -138,6 +179,8 @@ a:hover { text-decoration-thickness: 2px; }
 .pied .note { margin-top: 0; }
 
 @media (max-width: 52rem) {
+  .simu-plan, .voyage-recit { grid-template-columns: minmax(0, 1fr); }
+  .voyage-suivi button { font-size: 0; gap: 0; }
   .deux-colonnes, .pied .cadre, .projet-tete .cadre { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 63.99rem) {
@@ -148,6 +191,7 @@ a:hover { text-decoration-thickness: 2px; }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
+  .photos { grid-template-columns: minmax(0, 1fr); }
   .grille { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .etapes > li, .releve > div { grid-template-columns: minmax(0, 1fr); }
   .schema-plan { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
@@ -158,4 +202,5 @@ a:hover { text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fiche { transition: none; }
+  .pales.tourne, .goutte { animation: none; }
 }
