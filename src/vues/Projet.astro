@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+import DemoAntiRebond from '../composants/DemoAntiRebond';
+import { AutresProjets, CorpsProjet } from '../composants/PageProjet';
+import { chemins } from '../i18n';
+import { projets } from '../projets';
+import type { Langue } from '../projets/types';
+
+interface Props { langue: Langue; slug: string }
+const { langue, slug } = Astro.props;
+const autre: Langue = langue === 'fr' ? 'en' : 'fr';
+const projet = projets.find((p) => p.slug === slug)!;
+---
+<Base
+  langue={langue}
+  autreLangue={chemins.projet(autre, slug)}
+  titre={projet.nom[langue]}
+  description={projet[langue].resume}
+>
+  <CorpsProjet projet={projet} langue={langue} dev={import.meta.env.DEV} />
+  {slug === 'serre-intelligente' && <DemoAntiRebond client:visible langue={langue} />}
+  <AutresProjets actuel={slug} langue={langue} />
+</Base>

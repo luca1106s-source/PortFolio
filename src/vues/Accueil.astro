@@ -1,0 +1,20 @@
+---
+import Base from './Base.astro';
+import Globe from '../composants/Globe';
+import { Competences, Intro, ListeProjets, Parcours } from '../composants/Accueil';
+import { chemins } from '../i18n';
+import type { Langue } from '../projets/types';
+
+interface Props { langue: Langue }
+const { langue } = Astro.props;
+const autre: Langue = langue === 'fr' ? 'en' : 'fr';
+---
+<Base langue={langue} autreLangue={chemins.accueil(autre)}>
+  <section class="hero">
+    <Globe client:load />
+    <Intro langue={langue} />
+  </section>
+  <ListeProjets langue={langue} />
+  <Parcours langue={langue} />
+  <Competences langue={langue} />
+</Base>

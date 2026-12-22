@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import { Entete, Pied } from '../composants/Structure';
+import { ui } from '../i18n';
+import type { Langue } from '../projets/types';
+
+interface Props {
+  langue: Langue;
+  /** Adresse de la même page dans l'autre langue. */
+  autreLangue: string;
+  titre?: string;
+  description?: string;
+}
+const { langue, autreLangue, titre, description } = Astro.props;
+const t = ui[langue];
+const titrePage = titre ? `${titre} | Lucas Olivet` : t.titre;
+const resume = description ?? t.description;
+---
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titrePage}</title>
+    <meta name="description" content={resume} />
+    <meta property="og:title" content={titrePage} />
+    <meta property="og:description" content={resume} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1b1426" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin />
+  </head>
+  <body>
+    <Entete langue={langue} autreLangue={autreLangue} />
+    <main id="contenu"><slot /></main>
+    <Pied langue={langue} dev={import.meta.env.DEV} />
+  </body>
+</html>

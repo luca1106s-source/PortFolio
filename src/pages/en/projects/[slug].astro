@@ -1,0 +1,10 @@
+---
+import Vue from '../../../vues/Projet.astro';
+import { projets } from '../../../projets';
+
+export function getStaticPaths() {
+  return projets.map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+---
+<Vue langue="en" slug={slug} />
