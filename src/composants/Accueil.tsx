@@ -29,7 +29,7 @@ export function ListeProjets({ langue }: { langue: Langue }) {
         {projets.map((p) => (
           <li key={p.slug}>
             <a className="fiche" href={chemins.projet(langue, p.slug)}>
-              <Visuel projet={p} />
+              <Visuel projet={p} dessin />
               <div className="fiche-titre">
                 <h3>{p.nom[langue]}</h3>
                 {p.etat && <span>{t.etats[p.etat]}</span>}

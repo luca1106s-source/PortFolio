@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { chemins, ui } from '../i18n';
 import { projets } from '../projets';
 import type { Langue, Projet, Textes } from '../projets/types';
@@ -18,7 +19,8 @@ function Schema({ schema, langue }: { schema: NonNullable<Textes['schema']>; lan
   );
 }
 
-export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: Langue; dev: boolean }) {
+/** `children` remplace le dessin en haut de la page. */
+export function CorpsProjet({ projet, langue, dev, children }: { projet: Projet; langue: Langue; dev: boolean; children?: ReactNode }) {
   const t = ui[langue];
   const x = projet[langue];
   return (
@@ -28,11 +30,19 @@ export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: L
           <div>
             <h1>{projet.nom[langue]}</h1>
             <p>{x.resume}</p>
-            {!projet.lien && x.noteLien && (
+            {!projet.lien && !projet.liens && x.noteLien && (
               <p className="verrou">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg>
                 {x.noteLien}
               </p>
+            )}
+            {projet.liens && (
+              <div className="actions">
+                {projet.liens.map((l, i) => (
+                  <a key={l.url} className={i ? 'bouton bouton-contour' : 'bouton'} href={l.url}>{l.texte[langue]}</a>
+                ))}
+                {x.noteLien && <span>{x.noteLien}</span>}
+              </div>
             )}
             {projet.lien && (
               <div className="actions">
@@ -41,7 +51,7 @@ export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: L
               </div>
             )}
           </div>
-          <Visuel projet={projet} />
+          {children ?? <Visuel projet={projet} />}
         </div>
       </header>
 
@@ -67,8 +77,9 @@ export function CorpsProjet({ projet, langue, dev }: { projet: Projet; langue: L
         </section>
       )}
 
+      {projet.photosTitre && <h2 className="photos-titre">{projet.photosTitre[langue]}</h2>}
       {projet.photos && (
-        <div className="photos">
+        <div className={`photos photos-${projet.photos.length}`}>
           {projet.photos.map((p) => (
             <figure key={p.src}>
               <img src={p.src} width={p.largeur} height={p.hauteur} alt="" loading="lazy" />
@@ -106,6 +117,21 @@ export function Difficultes({ projet, langue }: { projet: Projet; langue: Langue
         </section>
       ))}
     </div>
+  );
+}
+
+export function Avancement({ projet, langue }: { projet: Projet; langue: Langue }) {
+  const a = projet[langue].avancement;
+  if (!a) return null;
+  const t = ui[langue];
+  return (
+    <section className="cadre avancement">
+      <h2>{a.titre}</h2>
+      <div>
+        <div><h3>{t.fait}</h3><ul>{a.fait.map((p) => <li key={p}>{p}</li>)}</ul></div>
+        <div className="reste"><h3>{t.reste}</h3><ul>{a.reste.map((p) => <li key={p}>{p}</li>)}</ul></div>
+      </div>
+    </section>
   );
 }
 

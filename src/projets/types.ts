@@ -33,6 +33,8 @@ export interface Textes {
   /** Texte du bouton vers le projet en ligne ou le code. */
   lien?: string;
   noteLien?: string;
+  /** Ce qui marche déjà et ce qu'il reste à faire. */
+  avancement?: { titre: string; fait: string[]; reste: string[] };
 }
 
 export interface Projet {
@@ -47,7 +49,10 @@ export interface Projet {
   photo?: string;
   /** Photos et captures montrées dans la page du projet. */
   photos?: Photo[];
+  photosTitre?: Record<Langue, string>;
   lien?: string;
+  /** Plusieurs boutons au lieu d'un seul. Le premier est mis en avant. */
+  liens?: { url: string; texte: Record<Langue, string> }[];
   fr: Textes;
   en: Textes;
   /** Pense-bête : visible seulement sur ton Mac (npm run dev), jamais en ligne. */

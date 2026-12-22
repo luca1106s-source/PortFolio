@@ -87,28 +87,10 @@ export function avancer(p: Partie, dt: number, vitesse: Vitesse, ordinateur: boo
   return null;
 }
 
-/** Les points où la balle va passer avant d'atteindre une raquette. */
-function trajet(p: Partie): [number, number][] {
-  const pts: [number, number][] = [[p.x, p.y]];
-  let { x, y, vx, vy } = p;
-  const fin = vx > 0 ? L - RAQUETTE.marge - RAQUETTE.l - R : RAQUETTE.marge + RAQUETTE.l + R;
-  for (let i = 0; i < 6 && vx; i++) {
-    const tx = (fin - x) / vx;
-    const ty = vy > 0 ? (BAS - R - y) / vy : vy < 0 ? (HAUT + R - y) / vy : Infinity;
-    const t = Math.max(0, Math.min(tx, ty));
-    x += vx * t;
-    y += vy * t;
-    pts.push([x, y]);
-    if (tx <= ty) break;
-    vy = -vy;
-  }
-  return pts;
-}
-
 const CYAN = '#00e5ff';
 const ROSE = '#ff2bb5';
 
-export function dessiner(c: CanvasRenderingContext2D, p: Partie, capot: boolean, trace: [number, number][]) {
+export function dessiner(c: CanvasRenderingContext2D, p: Partie, trace: [number, number][]) {
   // Le décor : du cyan à gauche au rose à droite, comme dans le jeu d'origine
   const fond = c.createLinearGradient(0, 0, L, 0);
   fond.addColorStop(0, '#00455c');
@@ -200,47 +182,4 @@ export function dessiner(c: CanvasRenderingContext2D, p: Partie, capot: boolean,
   c.arc(p.x, p.y, R, 0, 7);
   c.fill();
   c.shadowBlur = 0;
-  if (!capot) return;
-
-  // Sous le capot : ce que le jeu calcule
-  const jaune = '#ffe08a';
-  c.strokeStyle = jaune;
-  c.lineWidth = 2;
-  c.strokeRect(p.x - R, p.y - R, 2 * R, 2 * R);
-  c.strokeRect(RAQUETTE.marge - 3, p.gauche - RAQUETTE.h / 2 - 3, RAQUETTE.l + 6, RAQUETTE.h + 6);
-  c.strokeRect(L - RAQUETTE.marge - RAQUETTE.l - 3, p.droite - RAQUETTE.h / 2 - 3, RAQUETTE.l + 6, RAQUETTE.h + 6);
-  if (!p.vx) return;
-  const pts = trajet(p);
-  c.setLineDash([4, 9]);
-  c.beginPath();
-  pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-  c.stroke();
-  c.setLineDash([]);
-  const [fx, fy] = pts[pts.length - 1];
-  c.beginPath();
-  c.arc(fx, fy, 6, 0, 7);
-  c.stroke();
-
-  const fleche = (dx: number, dy: number, couleur: string, nom: string) => {
-    const n = Math.hypot(dx, dy);
-    if (n < 6) return;
-    const x = p.x + dx;
-    const y = p.y + dy;
-    const a = Math.atan2(dy, dx);
-    c.strokeStyle = c.fillStyle = couleur;
-    c.lineWidth = 4;
-    c.beginPath();
-    c.moveTo(p.x, p.y);
-    c.lineTo(x, y);
-    c.stroke();
-    c.beginPath();
-    c.moveTo(x + 12 * Math.cos(a), y + 12 * Math.sin(a));
-    c.lineTo(x + 9 * Math.cos(a + 2.2), y + 9 * Math.sin(a + 2.2));
-    c.lineTo(x + 9 * Math.cos(a - 2.2), y + 9 * Math.sin(a - 2.2));
-    c.fill();
-    c.font = '600 24px "DM Sans", system-ui, sans-serif';
-    c.fillText(nom, x + (dy ? 26 : 0), y - (dy ? 0 : 24));
-  };
-  fleche(p.vx * 0.17, 0, '#ff8ad4', 'vx');
-  fleche(0, p.vy * 0.17, '#8fe9ff', 'vy');
 }

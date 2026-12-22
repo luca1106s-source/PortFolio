@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { GAGNE, H, L, avancer, bornerRaquette, dessiner, nouvellePartie } from '../lib/pong';
-import type { Evenement, Vitesse } from '../lib/pong';
+import type { Vitesse } from '../lib/pong';
 import { chemins } from '../i18n';
 import type { Langue } from '../projets/types';
 
@@ -29,17 +29,6 @@ const textes = {
     joueur: (n: number) => `Le joueur ${n} gagne !`,
     solo: 'Bougez la souris ou le doigt sur le terrain, ou utilisez les flèches. Premier à 5.',
     duo: 'À gauche : Z et S. À droite : les flèches. Sur un écran tactile, chacun son côté. Premier à 5.',
-    capot: 'Voir sous le capot',
-    capotAide: 'Le jeu ralentit et montre ses calculs : les rectangles qui servent à détecter les contacts, la vitesse de la balle et le trajet prévu.',
-    position: 'Position',
-    vitesse: 'Vitesse',
-    evenements: {
-      service: 'Service : la balle reçoit une vitesse de départ.',
-      mur: 'Mur touché : vy change de signe, la balle repart de l’autre côté.',
-      raquette: 'Raquette touchée : vx change de signe, et l’endroit du contact décide de l’angle.',
-      point: 'La balle est sortie : un point, et on la remet au centre.',
-    } as Record<Evenement, string>,
-    rien: 'Lancez une partie pour voir les valeurs bouger.',
     origineTitre: 'Le jeu d’origine',
     origine: [
       'Le vrai Pong est écrit en C avec raylib, une bibliothèque qui sert à dessiner à l’écran et à lire le clavier.',
@@ -68,17 +57,6 @@ const textes = {
     joueur: (n: number) => `Player ${n} wins!`,
     solo: 'Move your mouse or finger over the field, or use the arrow keys. First to 5.',
     duo: 'Left: W and S. Right: the arrow keys. On a touch screen, one side each. First to 5.',
-    capot: 'Look under the hood',
-    capotAide: 'The game slows down and shows its maths: the rectangles used to detect contacts, the speed of the ball and its expected path.',
-    position: 'Position',
-    vitesse: 'Speed',
-    evenements: {
-      service: 'Serve: the ball gets a starting speed.',
-      mur: 'Wall hit: vy changes sign, so the ball goes back the other way.',
-      raquette: 'Paddle hit: vx changes sign, and the point of contact sets the angle.',
-      point: 'The ball went out: one point, and it goes back to the centre.',
-    } as Record<Evenement, string>,
-    rien: 'Start a game to see the values move.',
     origineTitre: 'The original game',
     origine: [
       'The real Pong is written in C with raylib, a library used to draw on the screen and read the keyboard.',
@@ -96,14 +74,11 @@ export default function PongLabo({ langue }: { langue: Langue }) {
   const [ecran, setEcran] = useState<Ecran>('menu');
   const [duo, setDuo] = useState(false);
   const [vitesse, setVitesse] = useState<Vitesse>('normale');
-  const [capot, setCapot] = useState(false);
-  const [dernier, setDernier] = useState<Evenement | null>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const cadre = useRef<HTMLDivElement>(null);
   const partie = useRef(nouvellePartie());
   const touches = useRef(new Set<string>());
   const trace = useRef<[number, number][]>([]);
-  const valeurs = useRef<HTMLSpanElement[]>([]);
   const [points, setPoints] = useState<[number, number]>([0, 0]);
 
   const surTerrain = ecran === 'jeu' || ecran === 'pause' || ecran === 'fin';
@@ -112,7 +87,6 @@ export default function PongLabo({ langue }: { langue: Langue }) {
     partie.current = nouvellePartie();
     trace.current = [];
     setPoints([0, 0]);
-    setDernier(null);
     setEcran('jeu');
   };
 
@@ -127,11 +101,7 @@ export default function PongLabo({ langue }: { langue: Langue }) {
       el.height = Math.round((large * H) / L);
     }
     c.setTransform(el.width / L, 0, 0, el.width / L, 0, 0);
-    dessiner(c, partie.current, capot, trace.current);
-    const p = partie.current;
-    [p.x, p.y, p.vx, p.vy].forEach((v, i) => {
-      if (valeurs.current[i]) valeurs.current[i].textContent = String(Math.round(v));
-    });
+    dessiner(c, partie.current, trace.current);
   };
 
   useEffect(() => {
@@ -148,7 +118,7 @@ export default function PongLabo({ langue }: { langue: Langue }) {
       const p = partie.current;
       const dt = avant ? Math.min(0.05, (ms - avant) / 1000) : 0;
       avant = ms;
-      reste += dt * (capot ? 0.4 : 1);
+      reste += dt;
       const k = touches.current;
       const sens = (haut: string[], bas: string[]) => Number(bas.some((x) => k.has(x))) - Number(haut.some((x) => k.has(x)));
       const fleches = sens(['ArrowUp'], ['ArrowDown']);
@@ -159,7 +129,6 @@ export default function PongLabo({ langue }: { langue: Langue }) {
         reste -= pas;
         const e = avancer(p, pas, vitesse, !duo);
         if (!e) continue;
-        setDernier(e);
         if (e === 'point') {
           trace.current = [];
           setPoints([...p.points]);
@@ -197,7 +166,7 @@ export default function PongLabo({ langue }: { langue: Langue }) {
       window.removeEventListener('keyup', relache);
       window.removeEventListener('blur', pause);
     };
-  }, [ecran, duo, vitesse, capot]);
+  }, [ecran, duo, vitesse]);
 
   const viser = (e: PointerEvent<HTMLCanvasElement>) => {
     if (ecran !== 'jeu') return;
@@ -272,28 +241,6 @@ export default function PongLabo({ langue }: { langue: Langue }) {
       </div>
 
       <p className="pong-aide">{duo ? t.duo : t.solo}</p>
-
-      <div className="capot">
-        <button type="button" className={capot ? 'bouton' : 'bouton bouton-contour'} aria-pressed={capot} onClick={() => setCapot(!capot)}>
-          {t.capot}
-        </button>
-        {capot && (
-          <div>
-            <p>{t.capotAide}</p>
-            <dl>
-              {[[t.position, 'x', 'y'], [t.vitesse, 'vx', 'vy']].map(([nom, a, b], i) => (
-                <div key={a}>
-                  <dt>{nom}</dt>
-                  {[a, b].map((v, j) => (
-                    <dd key={v}>{v} = <span ref={(el) => { if (el) valeurs.current[i * 2 + j] = el; }}>0</span></dd>
-                  ))}
-                </div>
-              ))}
-            </dl>
-            <p className="capot-evenement">{dernier ? t.evenements[dernier] : t.rien}</p>
-          </div>
-        )}
-      </div>
 
       <div className="origine">
         <div>

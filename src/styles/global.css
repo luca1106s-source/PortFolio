@@ -210,18 +210,79 @@ a:hover { text-decoration-thickness: 2px; }
 .pong-panneau button[aria-pressed='false'] { border-color: #5d5478; background: #15132b; }
 .pong-panneau button.rose { border-color: #ff50be; }
 .pong .pong-aide { color: var(--doux); }
-.capot { margin-top: 1.5rem; }
-.capot .bouton { border: 0; font-family: inherit; font-size: 1.0625rem; cursor: pointer; }
-.capot > div { margin-top: 1.25rem; padding: clamp(1.1rem, 2.6vw, 1.75rem); border-radius: 14px; background: var(--carte); }
-.capot p { max-width: 46rem; }
-.capot dl { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin: 1.1rem 0; }
-.capot dl div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.capot dt { width: 100%; color: var(--doux); font-size: 1rem; }
-.capot dd { min-width: 6.5rem; margin: 0; font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.capot .capot-evenement { min-height: 3.3em; color: #ffe08a; }
 .origine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .origine p { margin-top: 1rem; }
 .origine img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+/* GroundLink : les deux lignes d'une orbite */
+.photos-titre { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.photos-titre + .photos { margin-top: 1.5rem; }
+.photos-3 { align-items: start; }
+.photos-3 figure:first-child { grid-column: 1 / -1; }
+.photos-3 figure + figure img { aspect-ratio: 11 / 8; object-fit: cover; object-position: 50% 82%; }
+.deux-lignes { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.tle-intro { max-width: 44rem; margin-top: 0.8rem; }
+.tle-choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.tle-choix button { min-height: 2.75rem; padding: 0 1.1rem; border: 1.5px solid #66557d; border-radius: 10px; background: none; color: var(--doux); font: inherit; font-size: 1.0625rem; cursor: pointer; }
+.tle-choix button:hover { color: var(--clair); }
+.tle-choix button[aria-pressed='true'] { border-color: var(--clair); background: var(--creux); color: var(--clair); }
+.tle-lignes { margin-top: 1.25rem; padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: 14px; background: #150f1f; font: clamp(1rem, 1.55vw, 1.25rem)/1.6 ui-monospace, Menlo, Consolas, monospace; }
+.tle-lignes p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem clamp(0.6rem, 1.3vw, 1.1rem); color: #8f7fa3; }
+.tle-lignes p + p { margin-top: 0.4rem; }
+.tle-lignes button { min-height: 2.75rem; margin-inline: -0.35rem; padding: 0 0.35rem; border: 0; border-bottom: 3px solid var(--teinte); border-radius: 6px 6px 0 0; background: none; color: var(--teinte); font: inherit; font-weight: 600; cursor: pointer; }
+.tle-lignes button[aria-pressed='true'] { background: var(--teinte); color: #1b1426; }
+.tle-inclinaison { --teinte: #ffc3a6; }
+.tle-excentricite { --teinte: #8fc7ff; }
+.tle-tours { --teinte: #ffe08a; }
+.tle-plan { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: 1.25rem; }
+.tle-plan canvas { display: block; width: 100%; height: clamp(20rem, 44vw, 34rem); cursor: grab; touch-action: pan-y; }
+.tle-plan canvas:active { cursor: grabbing; }
+.tle-reglage h3 { color: var(--teinte); }
+.tle-reglage p { min-height: 6.6em; margin-top: 0.4rem; }
+.tle-reglage input { width: 100%; height: 2.75rem; margin: 0.4rem 0 0; accent-color: var(--teinte); cursor: pointer; }
+.tle-plan dl { margin: 1rem 0; }
+.tle-plan dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: 0.55rem; border-top: 1px solid var(--filet); }
+.tle-plan dt { color: var(--doux); }
+.tle-plan dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tle-mot { min-height: 5em; }
+.tle-mot.chute { color: #ff9d90; }
+.tle-plan .bouton { font-family: inherit; font-size: 1.0625rem; border: 0; cursor: pointer; }
+.deux-lignes .tle-note { max-width: 52rem; margin-top: 1.25rem; font-size: 1rem; color: var(--doux); }
+
+/* Le Guily : le robot en 3D, les niveaux et les tâches */
+.projet-tete astro-slot, .projet-tete astro-static-slot { display: contents; }
+.robot-entete { position: relative; min-height: clamp(20rem, 38vw, 31rem); display: grid; align-items: center; }
+.robot-entete canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-mask-image: linear-gradient(#000 72%, transparent 97%); mask-image: linear-gradient(#000 72%, transparent 97%); }
+.robot-entete canvas:active, .niveaux-robot canvas:active { cursor: grabbing; }
+.projet-tete .robot-entete p { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; margin: 0; text-align: center; font-size: 1rem; color: var(--doux); pointer-events: none; }
+.niveaux, .avancement { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.niveaux-intro { max-width: 44rem; margin-top: 0.8rem; }
+.niveaux-choix { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 1.5rem; padding: 4px; border-radius: 12px; background: var(--carte); }
+.niveaux-choix button { min-height: 2.75rem; padding: 0.3rem 1.2rem; border: 0; border-radius: 9px; background: none; color: var(--doux); font: inherit; cursor: pointer; }
+.niveaux-choix button:hover { color: var(--clair); }
+.niveaux-choix button[aria-pressed='true'] { background: var(--creux); color: var(--clair); font-weight: 600; }
+.niveaux-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: 1.25rem; }
+.niveaux-robot canvas { display: block; width: 100%; height: clamp(19rem, 38vw, 29rem); border-radius: 18px; background: radial-gradient(closest-side at 50% 60%, #3d2a55, #21182f); cursor: grab; touch-action: pan-y; }
+.niveaux-robot .bouton { margin-top: 1rem; border: 0; font-family: inherit; font-size: 1.0625rem; cursor: pointer; }
+.niveaux-texte p { margin-top: 0.6rem; }
+.niveaux-texte pre { margin-top: 1.25rem; padding: clamp(0.9rem, 2.2vw, 1.4rem); border-radius: 12px; background: #150f1f; color: #d9cde6; font: clamp(0.875rem, 1.2vw, 1rem)/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; }
+.niveaux-texte pre + p { font-size: 1rem; color: var(--doux); }
+.garde-fous { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.garde-fous > p { max-width: 44rem; margin-top: 0.4rem; }
+.garde-fous ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 1.25rem; }
+.garde-fous li { padding-top: 0.9rem; border-top: 2px solid var(--peche); }
+.garde-fous strong { display: block; font-weight: 600; }
+.taches { margin-top: 2rem; padding: clamp(1.1rem, 2.6vw, 2rem); border-radius: 18px; background: var(--carte); }
+.taches > p { max-width: 44rem; margin-top: 0.4rem; }
+.taches > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(1rem, 3vw, 2.5rem); margin-top: 1.25rem; }
+.taches li { display: grid; align-content: center; height: 3.75rem; font-weight: 600; line-height: 1.25; }
+.taches li span { color: var(--doux); font-weight: 400; font-size: 1rem; }
+.taches canvas { display: block; width: 100%; height: 15rem; }
+.niveaux .demo-source { max-width: 52rem; margin-top: 1rem; font-size: 1rem; color: var(--doux); }
+.avancement > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 5rem); margin-top: 1.25rem; }
+.avancement li { position: relative; margin-top: 0.7rem; padding-left: 2rem; }
+.avancement li::before { content: ''; position: absolute; left: 0.35rem; top: 0.38em; width: 0.45rem; height: 0.8rem; border: solid var(--peche); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.avancement .reste li::before { left: 0.1rem; top: 0.42em; width: 0.85rem; height: 0.85rem; border: 2px dashed #8d7aa6; border-radius: 50%; transform: none; }
 
 .autres ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.9rem; font-size: 1.125rem; }
 
@@ -237,7 +298,8 @@ a:hover { text-decoration-thickness: 2px; }
 .pied .note { margin-top: 0; }
 
 @media (max-width: 52rem) {
-  .prive, .origine { grid-template-columns: minmax(0, 1fr); }
+  .prive, .origine, .tle-plan, .niveaux-plan, .garde-fous ul, .avancement > div { grid-template-columns: minmax(0, 1fr); }
+  .tle-reglage p, .tle-mot { min-height: 0; }
   .simu-plan, .voyage-recit { grid-template-columns: minmax(0, 1fr); }
   .voyage-suivi button { font-size: 0; gap: 0; }
   /* La serre au-dessus des boutons : le doigt ne la cache plus */

@@ -1,7 +1,7 @@
 import type { Illustration, Projet } from '../projets/types';
 
 // Un dessin simple par projet, en deux teintes : le trait et le creux.
-// Dès qu'un projet a une photo, elle remplace le dessin.
+// Dans la page d'un projet qui a une photo, elle remplace le dessin.
 
 const CREUX = '#38294b';
 const trait = { fill: 'none', stroke: 'currentColor', strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -120,8 +120,9 @@ const dessins: Record<Illustration, typeof Robot> = {
   pong: Pong,
 };
 
-export default function Visuel({ projet }: { projet: Projet }) {
-  if (projet.photo) return <img className="visuel" src={projet.photo} alt="" />;
+/** Sur l'accueil, `dessin` garde le dessin même si le projet a une photo : les cartes restent homogènes. */
+export default function Visuel({ projet, dessin = false }: { projet: Projet; dessin?: boolean }) {
+  if (projet.photo && !dessin) return <img className="visuel" src={projet.photo} alt="" />;
   const Dessin = dessins[projet.illustration];
   return (
     <svg className="visuel" viewBox="0 0 480 300" aria-hidden="true">
