@@ -11,11 +11,15 @@ export function Intro({ langue }: { langue: Langue }) {
     <div className="intro cadre">
       <h1>Lucas<br />Olivet</h1>
       <p>{t.accroche}</p>
-      <div className="actions">
-        <a className="bouton" href="#projets">{t.voirProjets}</a>
-        {config.github && <a className="bouton bouton-contour" href={config.github}>GitHub</a>}
-        {cv && <a className="bouton bouton-contour" href={cv} download>{t.cv}</a>}
-        {config.linkedin && <a className="bouton bouton-contour" href={config.linkedin}>LinkedIn</a>}
+      <div className="boutons">
+        <div>
+          <a className="bouton" href="#projets">{t.voirProjets}</a>
+          {config.github && <a className="bouton bouton-contour large" href={config.github}>GitHub</a>}
+        </div>
+        <div>
+          {cv && <a className="bouton bouton-contour" href={cv} download>{t.cv}</a>}
+          {config.linkedin && <a className="bouton bouton-contour" href={config.linkedin}>LinkedIn</a>}
+        </div>
       </div>
     </div>
   );
